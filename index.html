@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkyPulse — Live Weather &amp; 7-Day Forecast Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-icon">⛅</span>
+        <h1>SkyPulse</h1>
+      </div>
+
+      <form id="searchForm" class="search-bar" role="search">
+        <input
+          type="text"
+          id="cityInput"
+          placeholder="Search any city (e.g., Jodhpur, London, Tokyo)..."
+          aria-label="City name"
+          required
+        />
+        <button type="submit" id="searchBtn" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="header-actions">
+        <button type="button" id="geoBtn" class="btn btn-secondary" title="Use my current location">
+          📍 My Location
+        </button>
+        <button type="button" id="unitToggle" class="btn btn-secondary" title="Switch temperature unit">
+          °C / °F
+        </button>
+      </div>
+    </header>
+
+    <section class="recent-section" aria-label="Recent searches">
+      <span class="recent-label">Recent:</span>
+      <div id="recentList" class="recent-chips"></div>
+    </section>
+
+    <div id="statusMessage" class="status-banner hidden" role="status"></div>
+
+    <main id="weatherContent" class="dashboard hidden">
+      <section class="current-card">
+        <div class="current-main">
+          <div>
+            <h2 id="cityName">--</h2>
+            <p id="currentDate" class="muted">--</p>
+            <p id="weatherDesc" class="condition-text">--</p>
+          </div>
+          <div class="temp-block">
+            <span id="weatherIcon" class="hero-icon">☀️</span>
+            <span id="currentTemp" class="hero-temp">--°</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="metric-label">Feels Like</span>
+            <strong id="feelsLike">--</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Humidity</span>
+            <strong id="humidity">--</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Wind Speed</span>
+            <strong id="windSpeed">--</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Rain Chance (Today)</span>
+            <strong id="precipChance">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="forecast-section">
+        <h3>7-Day Forecast</h3>
+        <div id="forecastGrid" class="forecast-grid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        SkyPulse Weather Dashboard &mdash; Weather data provided by
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a>
+        (CC BY 4.0)
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
